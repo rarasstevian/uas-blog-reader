@@ -1,0 +1,54 @@
+<div class="card shadow-sm">
+  <div class="card-body">
+    <form [formGroup]="postForm" (ngSubmit)="onSubmit()">
+      <div class="mb-3">
+        <label for="title" class="form-label">Judul Artikel</label>
+        <input
+          type="text"
+          id="title"
+          class="form-control"
+          formControlName="title"
+          placeholder="Masukkan judul artikel"
+          [ngClass]="{
+            'is-invalid': postForm.get('title')?.invalid && postForm.get('title')?.touched,
+          }"
+        />
+
+        <div class="invalid-feedback" *ngIf="postForm.get('title')?.errors?.['required']">
+          Judul artikel wajib diisi.
+        </div>
+        <div class="invalid-feedback" *ngIf="postForm.get('title')?.errors?.['minlength']">
+          Judul minimal 5 karakter.
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="body" class="form-label">Isi Konten</label>
+        <textarea
+          id="body"
+          class="form-control"
+          rows="5"
+          formControlName="body"
+          placeholder="Tulis isi artikel di sini..."
+          [ngClass]="{
+            'is-invalid': postForm.get('body')?.invalid && postForm.get('body')?.touched,
+          }"
+        ></textarea>
+
+        <div class="invalid-feedback" *ngIf="postForm.get('body')?.errors?.['required']">
+          Isi artikel wajib diisi.
+        </div>
+        <div class="invalid-feedback" *ngIf="postForm.get('body')?.errors?.['minlength']">
+          Isi artikel minimal 10 karakter.
+        </div>
+      </div>
+
+      <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+        <button type="button" class="btn btn-light me-md-2" routerLink="/posts">Batal</button>
+        <button type="submit" class="btn btn-primary" [disabled]="postForm.invalid || isSubmitting">
+          {{ isSubmitting ? 'Menyimpan...' : 'Simpan Artikel' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

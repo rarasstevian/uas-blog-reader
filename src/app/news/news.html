@@ -1,0 +1,28 @@
+<div class="card overflow-hidden">
+  <table class="table table-hover table-striped">
+    <thead>
+      <tr>
+        <th class="col-1" scope="col">ID</th>
+        <th class="col-4" scope="col">Judul</th>
+        <th class="col-5" scope="col">Deskripsi</th>
+        <th class="col-2" scope="col">Aksi</th>
+      </tr>
+    </thead>
+    <tbody class="table-group-divider">
+      @if (posts$ | async; as posts) {
+        @for (item of posts; track item.id) {
+          <tr>
+            <th scope="row">{{ item.id }}</th>
+            <td class="text-uppercase fw-bold">{{ item.title }}</td>
+            <td class="text-capitalize fw-light">{{ item.body }}</td>
+            <td>
+              <button [routerLink]="['/posts', item.id]" class="btn btn-sm btn-primary">
+                Lihat Detail
+              </button>
+            </td>
+          </tr>
+        }
+      }
+    </tbody>
+  </table>
+</div>

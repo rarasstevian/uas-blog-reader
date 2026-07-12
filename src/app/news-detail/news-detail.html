@@ -1,0 +1,16 @@
+<button class="btn btn-md btn-primary mb-3" [routerLink]="['..']">Kembali ke Posts</button>
+<div class="card mb-3">
+  @if (post$ | async; as post) {
+    <img
+      [src]="'https://picsum.photos/seed/' + post.id + '/800/400'"
+      class="card-img-top"
+      alt="..."
+    />
+    <div class="card-body">
+      <h1 class="card-title text-uppercase fw-bold">{{ post.title }}</h1>
+      <p class="card-text fs-5 text-capitalize">
+        {{ post.body }}
+      </p>
+    </div>
+  }
+</div>
